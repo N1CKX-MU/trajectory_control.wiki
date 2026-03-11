@@ -44,8 +44,7 @@ For segment i → i+1:
 
   x(t) = 0.5 * [(2p1) + (-p0+p2)t + (2p0-5p1+4p2-p3)t² + (-p0+3p1-3p2+p3)t³]
 ```
-<img width="1853" height="929" alt="catmull" src="https://github.com/user-attachments/assets/a91056be-99f0-40c9-a805-b365067a8209" />
-
+![Catmull-Rom spline](https://github.com/user-attachments/assets/a91056be-99f0-40c9-a805-b365067a8209)
 
 ### Cubic Bezier (Red)
 Does not pass through waypoints — control points pull the curve like magnets. Control points are computed automatically from neighbouring waypoints:
