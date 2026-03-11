@@ -55,8 +55,7 @@ P2 = waypoint[i+1] - 0.25 * (waypoint[i+2] - waypoint[i])
 
 x(t) = (1-t)³P0 + 3(1-t)²t·P1 + 3(1-t)t²·P2 + t³P3
 ```
-<img width="1853" height="929" alt="bezier" src="https://github.com/user-attachments/assets/b3c93762-e7ba-41c7-aeeb-b213d890190b" />
-
+![Bezier spline](https://github.com/user-attachments/assets/b3c93762-e7ba-41c7-aeeb-b213d890190b)
 
 ### Gradient Descent (Cyan)
 Starts with straight lines between waypoints and iteratively minimises a cost function balancing smoothness against deviation from the original path:
@@ -71,8 +70,7 @@ update: p[i] += lr * (α * smooth_grad + (1-α) * dist_grad)
 ```
 
 ---
-<img width="1853" height="929" alt="gradient" src="https://github.com/user-attachments/assets/bae15c5d-99ac-44d6-8efa-c234fca0c6b8" />
-
+![Gradient descent smoothing](https://github.com/user-attachments/assets/bae15c5d-99ac-44d6-8efa-c234fca0c6b8)
 ## Trajectory Generation
 
 Takes the Catmull-Rom smooth path and computes a time-stamped trajectory with a trapezoidal velocity profile:
@@ -88,8 +86,7 @@ Timestamps computed from arc length and average velocity between consecutive poi
 ```
 
 Publishes on `/trajectory` as `nav_msgs/Path` and velocity profile on `/velocity_profile`.
-<img width="1853" height="929" alt="trajectory" src="https://github.com/user-attachments/assets/97b98825-aca9-4ba2-9e40-4a051907d958" />
-
+![Trajectory generation](https://github.com/user-attachments/assets/97b98825-aca9-4ba2-9e40-4a051907d958)
 ---
 
 ## Pure Pursuit Controller
@@ -124,8 +121,7 @@ The Turtlebot3 Burger's built-in 360° LiDAR (`/scan`, 3.5m range) is used to de
 4. Compute the centroid and radius of each cluster
 5. Transform cluster positions from `base_scan` to `odom` frame using TF2
 6. Publish as cylinder markers on `/detected_obstacles`
-<img width="941" height="797" alt="Screenshot from 2026-03-11 21-45-43" src="https://github.com/user-attachments/assets/eb06167a-1f6b-472d-aafe-eaf739d17be7" />
-
+![Obstacle detection](https://github.com/user-attachments/assets/eb06167a-1f6b-472d-aafe-eaf739d17be7)
 ---
 
 ## Obstacle Avoidance
@@ -137,8 +133,7 @@ Uses a geometric visibility-based approach — deterministic, no iteration, no s
 3. The safe side is determined by the cross product of the path direction and the obstacle direction — computed once from the original path so it never changes
 4. The bypass point is placed at `(obstacle_radius + safe_margin) * 1.2` from the obstacle centre
 5. The resulting path is smoothed with Catmull-Rom
-<img width="941" height="797" alt="Screenshot from 2026-03-11 21-43-20" src="https://github.com/user-attachments/assets/25c8e882-1da1-4617-b646-1aa4288efa0a" />
-
+![Obstacle avoidance](https://github.com/user-attachments/assets/25c8e882-1da1-4617-b646-1aa4288efa0a)
 ---
 
 ## Configuration
