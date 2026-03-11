@@ -86,6 +86,7 @@ Timestamps computed from arc length and average velocity between consecutive poi
 ```
 
 Publishes on `/trajectory` as `nav_msgs/Path` and velocity profile on `/velocity_profile`.
+
 ![Trajectory generation](https://github.com/user-attachments/assets/97b98825-aca9-4ba2-9e40-4a051907d958)
 ---
 
